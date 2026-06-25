@@ -39,7 +39,16 @@
     "intermitente",
     "estado-helástico",
     "indeterminado",
-    "ultra-burbuja"
+    "não-determinístico",
+	"não-linear",
+	"não-estacionário",
+	"não-convergente",
+	"não-monotônico",
+	"não-convexo",
+	"não-concavo",
+	"não-simétrico",
+	"não-ergódico"
+
   ],
   "verbs": [
     "amplifica",
@@ -77,7 +86,17 @@
     "pipeline de ingestão",
     "orquestrador de jobs",
     "cache compartilhado",
-    "sistema de logs centralizados"
+    "sistema de logs centralizados",
+	"gerenciador de filas",
+	"subsistema de I/O",
+	"daemon de sincronização",
+	"motor de quorum",
+	"agente de telemetria",
+	"broker de mensagens",
+	"tabela de roteamento",
+	"heap de retenção",
+	"layer física",
+	"controlador de sessão"
   ],
   "causes": [
     "uma regressão recente no driver de rede",
@@ -85,7 +104,11 @@
     "uma incompatibilidade de versão entre dependências",
     "uma saturação temporária de recursos",
     "uma perda de heartbeat entre réplicas",
-    "uma corrupção transitória no índice local"
+    "uma corrupção transitória no índice local",
+	"uma falha intermitente no coletor de métricas",
+	"uma inconsistência de sincronização entre nós",
+	"uma degradação de desempenho no subsistema de I/O",
+	"uma anomalia detectada no gerenciador de threads"
   ],
   "impacts": [
     "degradação do tempo de resposta",
@@ -93,20 +116,28 @@
     "retransmissões e reordenação de mensagens",
     "picos de erro 5xx observados",
     "perda de sessão para alguns usuários",
-    "aumento de latência em picos de carga"
+    "aumento de latência em picos de carga",
+	"redução da taxa de transferência do cluster",
+	"desalinhamento de réplicas primárias",
+	"perda parcial de checkpoints observada"
   ],
   "contacts": [
     "Equipe SRE",
     "Time de Plataforma",
     "Engenharia de Confiabilidade",
-    "Operações"
+    "Operações",
+	"Suporte Técnico",
+	"Equipe de Infraestrutura",
+	"Time de DevOps",
+	"Engenharia de Sistemas",
+	"Equipe de Monitoramento",
+	"Time de Resposta a Incidentes"
   ],
-  "serious_prefixes": ["Aviso:", "Atenção:", "Critical:", "URGENTE:"],
+  "serious_prefixes": ["WARN:", "INFO:", "CRITICAL:", "ERROR:", "ALERT:", "FATAL:"],
   "serious_bodies": [
     "anomalia detectada no gerenciador de threads",
     "integridade de dados potencialmente comprometida",
     "intermitência no núcleo de autenticação",
-    "desalinhamento crítico entre réplicas primárias",
     "perda parcial de checkpoints observada"
   ]
 }

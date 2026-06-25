@@ -3,6 +3,8 @@ import os
 import random
 from typing import List, Optional
 
+from . import config
+
 
 def _load_phrases():
     data_path = os.path.join(os.path.dirname(__file__), "data", "phrases.json")
@@ -42,6 +44,18 @@ def _hex_id(rng: random.Random, length: int = 8) -> str:
     return "0x" + "".join(rng.choice("0123456789abcdef") for _ in range(length))
 
 
+def _color(text: str, color: str) -> str:
+    return f"{color}{text}{config.NC}"
+
+
+def _color_label(label: str) -> str:
+    return _color(label, config.YELLOW)
+
+
+def _color_id(h: str) -> str:
+    return _color(h, config.CYAN)
+
+
 def _timestamp(rng: random.Random) -> str:
     # simple pseudo-timestamp
     hh = rng.randint(0, 23)
@@ -76,52 +90,59 @@ def generate_excuse(seed: Optional[int] = None, verbosity: str = "medium") -> st
         # short single-sentence excuse
         short_verb = _choice(PHRASES.get("verbs", []), rng)
         short_adj = _choice(PHRASES.get("adjectives", []), rng)
-        return f"{b}: detectado {short_verb} {short_adj} no {service}. (id={_hex_id(rng,8)})"
+        hid = _hex_id(rng, 8)
+        return f"{b}: detectado {short_verb} {short_adj} no { _color(service, config.CYAN) }. (id={_color_id(hid)})"
 
-    sentences.append(f"{b}, {observed} no {service}.")
+    # build multi-line structured excuse for medium/high
+    lines = []
+    lines.append(f"{_color(config.BOLD + config.YELLOW + b, '')}, {_color(observed, config.DIM)} no {_color(service, config.CYAN)}.")
 
     # Hypothesis/Root cause
     if cause:
-        # verbosity affects how explicit the cause/impact sentence is
+        # color cause and impact
+        cause_col = _color(cause, config.RED)
+        impact_col = _color(impact, config.RED)
         if verbosity == "medium":
-            sentences.append(f"Suspeita-se de {cause} no {service}, o que tem causado {impact}.")
+            lines.append(f"Suspeita-se de {cause_col} no {_color(service, config.CYAN)}, o que tem causado {impact_col}.")
         else:
-            sentences.append(f"Investigação indica {cause}, resultando em {impact}.")
+            lines.append(f"Investigação indica {cause_col}, resultando em {impact_col}.")
     else:
-        sentences.append(f"Hipótese inicial aponta para comportamento inesperado no {service}.")
+        lines.append(f"Hipótese inicial aponta para comportamento inesperado no {_color(service, config.CYAN)}.")
 
     # Impact detail and mitigation
     if mitigation and _maybe(rng, 0.8):
+        mit_col = _color(mitigation, config.GREEN)
         if verbosity == "high":
-            sentences.append(f"Como mitigação imediata, {mitigation} e monitoramento contínuo será realizado.")
+            lines.append(f"Como mitigação imediata, {mit_col} e monitoramento contínuo será realizado.")
         else:
-            sentences.append(f"Como mitigação, {mitigation}.")
+            lines.append(f"Como mitigação, {mit_col}.")
 
     # Add telemetry details naturally
     details = []
     if _maybe(rng, 0.6):
-        details.append(f"logs correlacionados: { _hex_id(rng,10) }")
+        details.append(f"logs correlacionados: {_color_id(_hex_id(rng,10))}")
     if _maybe(rng, 0.5):
-        details.append(f"amplitude de erro: {rng.randint(3, 47)}%")
+        details.append(f"amplitude de erro: {_color(str(rng.randint(3, 47)) + '%', config.YELLOW)}")
     if _maybe(rng, 0.4):
-        details.append(f"pico observado às {_timestamp(rng)}")
+        details.append(f"pico observado às {_color(_timestamp(rng), config.DIM)}")
     if details:
         if verbosity == "high":
-            sentences.append("Dados observáveis: " + _natural_join(details) + ".")
+            lines.append(_color_label("Dados observáveis:") + " " + _natural_join(details) + ".")
         else:
             # keep a single compact detail
-            sentences.append(f"Observáveis: {details[0]}.")
+            lines.append(_color_label("Observáveis:") + " " + details[0] + ".")
 
     # Next steps / contact
     if verbosity == "low":
-        sentences.append(f"{contact} notificado para análise.")
+        lines.append(f"{_color(contact, config.GREEN)} notificado para análise.")
     else:
-        sentences.append(f"Próximo passo: investigação profunda pela {contact} e acompanhamento até resolução.")
+        lines.append(f"Próximo passo: investigação profunda pela {_color(contact, config.GREEN)} e acompanhamento até resolução.")
 
     # Optionally append an ID and return as a coherent paragraph
     report_id = _hex_id(rng, 12)
-    paragraph = " ".join(sentences) + f" (report_id={report_id})"
-    return paragraph
+    lines.append(_color_label("report_id:") + f" {_color_id(report_id)}")
+    # separate sections with blank lines for readability on medium/high
+    return "\n\n".join(lines)
 
 
 def generate_technobabble(seed: Optional[int] = None, verbosity: str = "medium") -> str:
@@ -135,9 +156,9 @@ def generate_technobabble(seed: Optional[int] = None, verbosity: str = "medium")
         verb = _choice(PHRASES.get("verbs", []), rng)
         if _maybe(rng, 0.25):
             # add small hex id or code
-            parts.append(f"{adj} {noun} {verb} (id={_hex_id(rng,6)})")
+            parts.append(f"{adj} {_color(noun, config.CYAN)} {verb} (id={_color_id(_hex_id(rng,6))})")
         else:
-            parts.append(f"{adj} {noun} {verb}")
+            parts.append(f"{adj} {_color(noun, config.CYAN)} {verb}")
     # join into a pseudo-technical phrase with variable separators
     sep = ", " if _maybe(rng, 0.7) else " — "
     end = "." if _maybe(rng, 0.9) else "..."
@@ -149,8 +170,11 @@ def generate_technobabble(seed: Optional[int] = None, verbosity: str = "medium")
             verb = _choice(PHRASES.get("verbs", []), rng)
             connector = _choice(PHRASES.get("connectors", []), rng)
             noun = _choice(PHRASES.get("technical_nouns", []), rng)
-            parts_short.append(f"{verb} {connector} {adj} {noun}")
+            parts_short.append(f"{verb} {connector} {adj} {_color(noun, config.CYAN)}")
         return ", ".join(parts_short) + "."
+    # for medium/high, present as one or multiple lines for readability
+    if verbosity == "high":
+        return (sep.join(parts) + end).replace(sep, "\n")
     return sep.join(parts) + end
 
 
@@ -162,27 +186,34 @@ def generate_serious(seed: Optional[int] = None, verbosity: str = "medium") -> s
     # sometimes include an urgent code or cluster id
     suffix = ""
     if _maybe(rng, 0.4):
-        suffix = f" ID={_hex_id(rng,8)}"
+        suffix = f" ID={_color_id(_hex_id(rng,8))}"
+    # compose multi-line serious message for medium/high verbosity
+    p = f"{config.BOLD}{config.RED}{prefix}{config.NC}"
+    b = f"{config.DIM}{body}{config.NC}"
     if verbosity == "low":
         # short serious: prefix + body + id
-        return f"{prefix} {body}.{suffix}"
-    return f"{prefix} {body}.{suffix} {detail}"
+        return f"{p} {b}.{suffix}"
+    # medium/high: include detail and clearer separators
+    lines = [f"{p} {b}.{suffix}", _color_label("Detalhe técnico:") + f" {detail}"]
+    if verbosity == "high":
+        lines.append(_color_label("Ação recomendada:") + f" Contato: {_color('suporte', config.GREEN)}")
+    return "\n\n".join(lines)
 
 
-def generate(mode: str = "technobabble", seed: Optional[int] = None, count: int = 1, verbosity: str = "low") -> List[str]:
+def generate(mode: str = "excuse", seed: Optional[int] = None, count: int = 1, verbosity: str = "low") -> List[str]:
     """Generate `count` items for given mode. Default verbosity is 'low' for concise output.
     """
     out = []
-    for i in range(count):
-        s = None
-        # mix seed with index for multiple outputs
-        actual_seed = None if seed is None else (seed + i)
+    # use a root RNG to derive per-item seeds deterministically from `seed`
+    root_rng = random.Random(seed)
+    for _ in range(count):
+        item_seed = None if seed is None else root_rng.getrandbits(64)
         if mode == "excuse":
-            s = generate_excuse(actual_seed, verbosity=verbosity)
+            s = generate_excuse(item_seed, verbosity=verbosity)
         elif mode == "serious":
-            s = generate_serious(actual_seed, verbosity=verbosity)
+            s = generate_serious(item_seed, verbosity=verbosity)
         else:
-            s = generate_technobabble(actual_seed, verbosity=verbosity)
+            s = generate_technobabble(item_seed, verbosity=verbosity)
         out.append(s)
     return out
 
