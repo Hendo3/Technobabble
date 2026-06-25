@@ -12,4 +12,3 @@ Uso (CLI):
 python -m main.cli technobabble --count 3 --seed 42
 ```
 
-Implementado em Python puro (stdlib). Testes básicos em `tests/`.
