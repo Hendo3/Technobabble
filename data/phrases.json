@@ -1,0 +1,112 @@
+{
+  "excuse_beginnings": [
+    "Devido a uma inconsistência de sincronização",
+    "Em decorrência de um pico de latência",
+    "Por conta de um desalinhamento de checksum",
+    "Segundo os nossos logs de telemetria",
+    "Após correlação entre telemetria e heurísticas adaptativas",
+    "Durante o processo de reconciliação assíncrona",
+    "Após uma reeducação do controlador de threads",
+    "Em função de um rollback parcial no nó primário",
+    "Em decorrência de uma jitterização na malha de rede",
+    "Devido a uma falha intermitente no coletor de métricas"
+  ],
+  "technical_nouns": [
+    "quantum mesh",
+    "bus de sinais",
+    "núcleo de orquestração",
+    "sub-sistema de I/O",
+    "pipeline de inferência",
+    "motor de quorum",
+    "cache distribuído",
+    "agente de telemetria",
+    "daemon de sincronização",
+    "fila de replicação",
+    "controlador de sessão",
+    "broker de mensagens",
+    "layer física",
+    "heap de retenção",
+    "tabela de roteamento"
+  ],
+  "adjectives": [
+    "assíncrono",
+    "retroativo",
+    "trans-dimensional",
+    "determinístico",
+    "meta-estável",
+    "não-linear",
+    "espúrio",
+    "intermitente",
+    "estado-helástico",
+    "indeterminado",
+    "ultra-burbuja"
+  ],
+  "verbs": [
+    "amplifica",
+    "negocia",
+    "recalibra",
+    "agrega",
+    "degrada",
+    "corrompe",
+    "desacopla",
+    "saturou",
+    "estrangula",
+    "retropropaga"
+  ],
+  "connectors": [
+    "causando",
+    "resultando em",
+    "manifestando-se como",
+    "produzindo",
+    "afetando"
+  ],
+  "mitigations": [
+    "ação de contorno aplicada: reinício do subsistema",
+    "rollback parcial emitido",
+    "throttle temporário ativado",
+    "fallback para modo degradado habilitado",
+    "reconciliação agendada para T+30s"
+  ],
+  "services": [
+    "serviço de autenticação",
+    "gateway de API",
+    "controle de sessões",
+    "cluster de replicação",
+    "balanceador de carga",
+    "coletor de métricas",
+    "pipeline de ingestão",
+    "orquestrador de jobs",
+    "cache compartilhado",
+    "sistema de logs centralizados"
+  ],
+  "causes": [
+    "uma regressão recente no driver de rede",
+    "uma condição de corrida em inicialização",
+    "uma incompatibilidade de versão entre dependências",
+    "uma saturação temporária de recursos",
+    "uma perda de heartbeat entre réplicas",
+    "uma corrupção transitória no índice local"
+  ],
+  "impacts": [
+    "degradação do tempo de resposta",
+    "falhas intermitentes nas requisições",
+    "retransmissões e reordenação de mensagens",
+    "picos de erro 5xx observados",
+    "perda de sessão para alguns usuários",
+    "aumento de latência em picos de carga"
+  ],
+  "contacts": [
+    "Equipe SRE",
+    "Time de Plataforma",
+    "Engenharia de Confiabilidade",
+    "Operações"
+  ],
+  "serious_prefixes": ["Aviso:", "Atenção:", "Critical:", "URGENTE:"],
+  "serious_bodies": [
+    "anomalia detectada no gerenciador de threads",
+    "integridade de dados potencialmente comprometida",
+    "intermitência no núcleo de autenticação",
+    "desalinhamento crítico entre réplicas primárias",
+    "perda parcial de checkpoints observada"
+  ]
+}

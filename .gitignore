@@ -1,0 +1,21 @@
+# Environment folders
+.venv/
+env/
+venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Test artifacts
+tests/
+.pytest_cache/
+.coverage
+
+# Local environment and secrets
+.env
+
+# OS artifacts
+.DS_Store
+
